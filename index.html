@@ -629,7 +629,8 @@
       // "This year" in every question means the tax year: say which, once (owner 2026-11-07).
       if (res.taxYear){ const yn = document.getElementById('year-note'); yn.textContent = PASS === 3
           ? 'These questions look ahead. They are separate from your ' + res.taxYear + ' tax return and do not change it.'
-          : 'Every question is about the ' + res.taxYear + ' tax year (January to December ' + res.taxYear + ') unless it says otherwise.'; yn.style.display = 'block'; }
+          : 'Every question is about the ' + res.taxYear + ' tax year (January to December ' + res.taxYear + ') unless it says otherwise.' +
+            (PASS === 1 ? ' If the year is not over yet, tell us what has happened so far and what you expect by December 31.' : ''); yn.style.display = 'block'; }
       // Resume at the first question still unanswered (or the last one, so
       // finishing stays the client's choice — never an automatic submit).
       const vis = visibleQuestions();
